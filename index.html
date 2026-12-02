@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WORMHEAD</title>
+<meta name="description" content="WORMHEAD: Worms Armageddon. Rebuilt. Open. A fan-made, open-source reimplementation of Worms Armageddon 3.8.1 for Windows.">
+<meta name="theme-color" content="#151232">
+<meta property="og:title" content="WORMHEAD">
+<meta property="og:description" content="Worms Armageddon. Rebuilt. Open.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wormlabhq.github.io/website/">
+<meta property="og:image" content="https://wormlabhq.github.io/website/assets/social.png">
+<meta property="og:image:alt" content="The WORMHEAD logo">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/wormhead-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-256.png">
+<link rel="preload" href="assets/fonts/LilitaOne-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face {
+  font-family: "Lilita One";
+  src: url("assets/fonts/LilitaOne-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nunito";
+  src: url("assets/fonts/Nunito-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --gold-light: #FFE17D;
+  --gold: #FFC531;
+  --gold-deep: #F2A01C;
+  --ink: #1E1420;
+  --cream: #FFF3DC;
+  --sky-top: #151232;
+  --sky-mid: #262f63;
+  --sky-low: #3A2F4A;
+  --muted: #b9b2d6;
+  --ground: clamp(150px, 26vh, 260px);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; }
+html { overflow-x: clip; }
+
+body {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 62%, var(--sky-low) 100%);
+  background-color: var(--sky-top);
+  color: var(--cream);
+  font: 700 16px/1.5 "Nunito", system-ui, sans-serif;
+}
+
+/* Stars: three tiled layers of small dots, the top of the sky only. */
+.stars {
+  position: fixed;
+  inset: 0 0 35% 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.6px 1.6px at 24px 38px, #fff 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 150px 90px, #ffe9b8 50%, transparent 100%),
+    radial-gradient(1px 1px at 90px 170px, #fff 50%, transparent 100%),
+    radial-gradient(2px 2px at 210px 220px, #fff3dc 50%, transparent 100%),
+    radial-gradient(1px 1px at 300px 40px, #fff 50%, transparent 100%),
+    radial-gradient(1.4px 1.4px at 330px 260px, #d8d2ff 50%, transparent 100%);
+  background-size: 360px 300px;
+  opacity: .55;
+  -webkit-mask-image: linear-gradient(180deg, #000 30%, transparent 100%);
+          mask-image: linear-gradient(180deg, #000 30%, transparent 100%);
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 48px 16px var(--ground);
+  text-align: center;
+}
+
+/* A soft gold glow behind the logo. */
+main::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: min(1100px, 100%);
+  aspect-ratio: 2 / 1;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(255, 197, 49, .16), rgba(255, 197, 49, 0));
+  pointer-events: none;
+  z-index: -1;
+}
+
+.logo {
+  display: block;
+  width: min(760px, 100%);
+  margin: 0 0 2px;
+}
+.logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 18px 30px rgba(10, 6, 30, .55));
+}
+
+.tagline {
+  margin: 0;
+  font-family: "Lilita One", system-ui, sans-serif;
+  font-weight: 400;
+  font-size: clamp(22px, 3.2vw, 34px);
+  letter-spacing: .01em;
+  color: var(--cream);
+}
+
+.download {
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.button {
+  --lift: 0px;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 34px 17px 28px;
+  border: 4px solid var(--ink);
+  border-radius: 20px;
+  background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 55%, var(--gold-deep) 100%);
+  box-shadow: 0 calc(8px - var(--lift)) 0 var(--ink), 0 calc(22px - var(--lift)) 40px rgba(10, 6, 30, .5);
+  transform: translateY(var(--lift));
+  color: var(--ink);
+  font-family: "Lilita One", system-ui, sans-serif;
+  font-size: clamp(22px, 2.6vw, 28px);
+  line-height: 1;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+}
+.button:hover { --lift: -3px; filter: brightness(1.05); }
+.button:active { --lift: 5px; }
+.button:focus-visible {
+  outline: 4px solid var(--cream);
+  outline-offset: 6px;
+}
+.button svg { width: 30px; height: 30px; flex: none; }
+
+.meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+.meta strong { color: var(--cream); font-weight: 700; }
+
+.links {
+  margin: 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+.links a {
+  color: var(--gold);
+  text-decoration: none;
+  border-bottom: 2px solid rgba(255, 197, 49, .35);
+}
+.links a:hover { border-bottom-color: var(--gold); }
+.links span { margin: 0 10px; opacity: .6; }
+
+/* The ground: two hills and a worm looking out of the front one. */
+.ground {
+  height: var(--ground);
+  margin-top: calc(-1 * var(--ground));
+  pointer-events: none;
+}
+.ground svg { display: block; width: 100%; height: 100%; }
+
+/* The footer stands on the front hill, in its colour. */
+footer {
+  position: relative;
+  z-index: 2;
+  margin-top: -1px;
+  padding: 0 16px 18px;
+  background: #1b1740;
+  text-align: center;
+  font-size: 13px;
+  color: rgba(255, 243, 220, .6);
+}
+footer p { margin: 0; }
+footer a { color: inherit; }
+
+.peek { transform-origin: 1180px 210px; animation: peek 6s ease-in-out infinite; }
+.blink { transform-origin: 1236px 112px; animation: blink 5s infinite; }
+@keyframes peek {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(4px) rotate(-2deg); }
+}
+@keyframes blink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(.1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .peek, .blink { animation: none; }
+  .button { transition: none; }
+}
+
+@media (max-width: 560px) {
+  main { gap: 14px; padding-top: 32px; }
+  .logo { width: min(340px, 92%); }
+  .button { padding: 16px 26px 15px 22px; gap: 12px; }
+  .button svg { width: 26px; height: 26px; }
+  .links span { margin: 0 6px; }
+}
+
+/* Short screens (small and landscape phones): a lower ground. */
+@media (max-height: 640px) {
+  :root { --ground: 96px; }
+  main { padding-top: 28px; }
+  .logo { width: min(480px, 100%); }
+}
+
+@media (max-width: 420px) {
+  .button .for { display: none; }
+  :root { --ground: 150px; }
+  footer { font-size: 12px; padding-bottom: 14px; }
+}
+</style>
+</head>
+<body>
+<div class="stars" aria-hidden="true"></div>
+
+<main>
+  <h1 class="logo">
+    <picture>
+      <source media="(max-width: 560px)" srcset="assets/wormhead-logo-stacked.svg" width="888" height="552">
+      <img src="assets/wormhead-logo-horizontal.svg" alt="WORMHEAD" width="1999" height="392">
+    </picture>
+  </h1>
+  <p class="tagline">Worms Armageddon. Rebuilt. Open.</p>
+
+  <div class="download">
+    <a class="button" id="download" href="https://github.com/wormlabhq/wormhead/releases/latest">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4v16m-7-7 7 7 7-7M6 27h20" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Download<span class="for" id="download-for"></span></span>
+    </a>
+    <p class="meta" id="download-meta">For Windows. Needs your own copy of Worms Armageddon 3.8.1.</p>
+    <p class="links">
+      <a href="https://github.com/wormlabhq/wormhead/releases/latest" id="all-downloads">All downloads</a><span aria-hidden="true">·</span><a href="https://github.com/wormlabhq/wormhead">Source code</a>
+    </p>
+  </div>
+</main>
+
+<div class="ground" aria-hidden="true">
+  <svg viewBox="0 0 1440 240" preserveAspectRatio="xMidYMax slice" id="ground-art">
+    <path d="M0 168C200 128 360 136 560 166S920 196 1120 170 1350 140 1440 152V240H0Z" fill="#1b1740"/>
+    <path d="M0 168C200 128 360 136 560 166S920 196 1120 170 1350 140 1440 152" fill="none" stroke="#3b3480" stroke-width="3"/>
+    <defs>
+      <linearGradient id="gold" x1="0" y1="80" x2="0" y2="214" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#FFE17D"/><stop offset=".55" stop-color="#FFC531"/><stop offset="1" stop-color="#F2A01C"/>
+      </linearGradient>
+    </defs>
+  </svg>
+</div>
+
+<footer>
+  <p>WORMHEAD is free software under the <a href="https://github.com/wormlabhq/wormhead/blob/main/LICENSE">GPL-3.0</a>. A fan project, not affiliated with Team17.</p>
+  <p>Worms and Worms Armageddon are trademarks of Team17.</p>
+</footer>
+
+<script>
+// On a narrow screen the hills keep their right end, where the worm is.
+(function () {
+  var art = document.getElementById("ground-art");
+  var narrow = window.matchMedia("(max-width: 560px)");
+  function fit() { art.setAttribute("preserveAspectRatio", (narrow.matches ? "xMax" : "xMid") + "YMax slice"); }
+  fit();
+  if (narrow.addEventListener) narrow.addEventListener("change", fit);
+})();
+
+// Points the button at the archive for this computer from the latest release.
+// Without JavaScript, or if GitHub can't be reached, it opens the release page.
+(function () {
+  var repo = "wormlabhq/wormhead";
+  var ua = navigator.userAgent;
+  var mobile = /Android|iPhone|iPad|iPod/i.test(ua);
+  var platform = null;
+  // Windows on Arm runs the x64 build. Every other system keeps the release
+  // page.
+  if (!mobile && /Windows/i.test(ua)) platform = { key: "windows-x64", name: "Windows" };
+
+  var button = document.getElementById("download");
+  var suffix = document.getElementById("download-for");
+  var meta = document.getElementById("download-meta");
+  if (platform) suffix.textContent = " for " + platform.name;
+
+  if (!window.fetch) return;
+  fetch("https://api.github.com/repos/" + repo + "/releases/latest", { headers: { Accept: "application/vnd.github+json" } })
+    .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+    .then(function (release) {
+      var version = release.tag_name || "";
+      var asset = platform && (release.assets || []).filter(function (a) {
+        return a.name.indexOf("-" + platform.key + ".") !== -1 && !/\.sha256$/.test(a.name);
+      })[0];
+      var rest;
+      if (asset) {
+        button.href = asset.browser_download_url;
+        var mb = Math.max(1, Math.round(asset.size / 1048576));
+        rest = " · " + mb + " MB · Needs your own copy of Worms Armageddon 3.8.1.";
+      } else if (version) {
+        rest = " for Windows. Needs your own copy of Worms Armageddon 3.8.1.";
+      } else {
+        return;
+      }
+      var strong = document.createElement("strong");
+      strong.textContent = version;
+      meta.replaceChildren(strong, document.createTextNode(rest));
+    })
+    .catch(function () {});
+})();
+</script>
+</body>
+</html>
