@@ -271,7 +271,7 @@ main::before {
   padding: 0;
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
 }
 .facts li {
@@ -417,6 +417,15 @@ footer a { color: inherit; }
     </div>
   </article>
   <article class="feature">
+    <a class="shot" href="assets/shots/wormnet-1920.webp">
+      <img src="assets/shots/wormnet-960.webp" srcset="assets/shots/wormnet-960.webp 960w, assets/shots/wormnet-1920.webp 1920w" sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1192px) 60vw, 720px" width="960" height="540" loading="lazy" decoding="async" alt="The WormNET page, with the games open in each room and the country of each host">
+    </a>
+    <div>
+      <h3>Play online</h3>
+      <p>Join a game in any WormNET room or host your own, and play with people still on Worms Armageddon 3.8.1.</p>
+    </div>
+  </article>
+  <article class="feature">
     <a class="shot" href="assets/shots/controls-1920.webp">
       <img src="assets/shots/controls-960.webp" srcset="assets/shots/controls-960.webp 960w, assets/shots/controls-1920.webp 1920w" sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1192px) 60vw, 720px" width="960" height="540" loading="lazy" decoding="async" alt="The controls settings, with a keyboard key and a gamepad button for each action">
     </a>
@@ -435,10 +444,6 @@ footer a { color: inherit; }
     </div>
   </article>
   <ul class="facts">
-    <li>
-      <h3>Plays with Worms Armageddon players</h3>
-      <p>Online games on WormNET work with players on Worms Armageddon 3.8.1: the same rules, the same results.</p>
-    </li>
     <li>
       <h3>Your own game files</h3>
       <p>WORMHEAD uses your copy of Worms Armageddon 3.8.1: its graphics, its sounds, your teams, schemes and maps.</p>
