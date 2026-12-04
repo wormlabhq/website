@@ -191,8 +191,11 @@ main::before {
 .links a:hover { border-bottom-color: var(--gold); }
 .links span { margin: 0 10px; opacity: .6; }
 
-/* The ground: two hills and a worm looking out of the front one. */
+/* The ground: two hills and a worm looking out of the front one, in front
+   of the stars. */
 .ground {
+  position: relative;
+  z-index: 1;
   height: var(--ground);
   margin-top: calc(-1 * var(--ground));
   pointer-events: none;
