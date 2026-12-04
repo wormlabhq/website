@@ -9,8 +9,8 @@
 <meta property="og:title" content="WORMHEAD">
 <meta property="og:description" content="Worms Armageddon. Rebuilt. Open.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://wormlabhq.github.io/website/">
-<meta property="og:image" content="https://wormlabhq.github.io/website/assets/social.png">
+<meta property="og:url" content="https://wormlabhq.github.io/">
+<meta property="og:image" content="https://wormlabhq.github.io/assets/social.png">
 <meta property="og:image:alt" content="The WORMHEAD logo">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -191,8 +191,11 @@ main::before {
 .links a:hover { border-bottom-color: var(--gold); }
 .links span { margin: 0 10px; opacity: .6; }
 
-/* The ground: two hills and a worm looking out of the front one. */
+/* The ground: two hills and a worm looking out of the front one, in front
+   of the stars. */
 .ground {
+  position: relative;
+  z-index: 1;
   height: var(--ground);
   margin-top: calc(-1 * var(--ground));
   pointer-events: none;
