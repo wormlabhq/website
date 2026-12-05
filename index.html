@@ -315,6 +315,52 @@ footer {
 footer p { margin: 0; }
 footer a { color: inherit; }
 
+/* The popup the download button opens while the download starts. */
+.notice {
+  width: min(460px, calc(100vw - 32px));
+  padding: 26px 26px 24px;
+  border: 4px solid var(--ink);
+  border-radius: 20px;
+  background: #241f52;
+  box-shadow: 0 8px 0 var(--ink), 0 22px 40px rgba(10, 6, 30, .5);
+  color: var(--cream);
+  text-align: center;
+}
+.notice[open] { animation: notice-in .18s ease-out; }
+.notice::backdrop {
+  background: rgba(10, 6, 30, .7);
+}
+.notice h2 {
+  margin: 0 0 12px;
+  font-family: "Lilita One", system-ui, sans-serif;
+  font-weight: 400;
+  font-size: clamp(24px, 3vw, 30px);
+  line-height: 1.15;
+  color: var(--gold);
+}
+.notice p {
+  margin: 0 0 12px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.notice a {
+  color: var(--gold);
+  text-decoration: none;
+  border-bottom: 2px solid rgba(255, 197, 49, .35);
+}
+.notice a:hover { border-bottom-color: var(--gold); }
+.notice form { margin: 22px 0 0; }
+.notice .button {
+  padding: 12px 30px 11px;
+  font-size: 20px;
+  cursor: pointer;
+}
+@keyframes notice-in {
+  from { opacity: 0; transform: translateY(8px) scale(.97); }
+  to { opacity: 1; transform: none; }
+}
+
 .peek { transform-origin: 1180px 210px; animation: peek 6s ease-in-out infinite; }
 .blink { transform-origin: 1236px 112px; animation: blink 5s infinite; }
 @keyframes peek {
@@ -326,7 +372,7 @@ footer a { color: inherit; }
   97% { transform: scaleY(.1); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .peek, .blink { animation: none; }
+  .peek, .blink, .notice[open] { animation: none; }
   .button, .shot { transition: none; }
 }
 
@@ -463,6 +509,15 @@ footer a { color: inherit; }
   <p>Worms and Worms Armageddon are trademarks of Team17.</p>
 </footer>
 
+<dialog class="notice" id="notice" aria-labelledby="notice-title">
+  <h2 id="notice-title">Your download will start soon</h2>
+  <p>If it doesn't, <a href="https://github.com/wormlabhq/wormhead/releases/latest" id="notice-link">download it here</a>.</p>
+  <p>Something not working? Report it on <a href="https://github.com/wormlabhq/wormhead/issues">GitHub</a> and we'll take a look.</p>
+  <form method="dialog">
+    <button class="button" type="submit" autofocus>OK</button>
+  </form>
+</dialog>
+
 <script>
 // On a narrow screen the hills keep their right end, where the worm is.
 (function () {
@@ -500,6 +555,7 @@ footer a { color: inherit; }
       var rest;
       if (asset) {
         button.href = asset.browser_download_url;
+        button.setAttribute("data-archive", "");
         var mb = Math.max(1, Math.round(asset.size / 1048576));
         rest = " · " + mb + " MB · Needs your own copy of Worms Armageddon 3.8.1.";
       } else if (version) {
@@ -512,6 +568,26 @@ footer a { color: inherit; }
       meta.replaceChildren(strong, document.createTextNode(rest));
     })
     .catch(function () {});
+})();
+
+// When the button points at the archive itself, a click first opens a popup
+// and the download starts a moment later, while the popup is up. A click that
+// opens the release page or a new tab goes on as a plain link.
+(function () {
+  var button = document.getElementById("download");
+  var notice = document.getElementById("notice");
+  var link = document.getElementById("notice-link");
+  if (!notice.showModal) return;
+
+  button.addEventListener("click", function (event) {
+    if (!button.hasAttribute("data-archive")) return;
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    var url = button.href;
+    link.href = url;
+    notice.showModal();
+    setTimeout(function () { window.location.href = url; }, 1200);
+  });
 })();
 </script>
 </body>
